@@ -1,0 +1,192 @@
+/* style.css - simple Netflix-style layout (keep in same folder) */
+
+/* Reset-ish */
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+
+body {
+  background: #0b0b0b;
+  color: #e5e5e5;
+  line-height: 1.4;
+  padding-bottom: 60px;
+}
+
+/* Header */
+.header {
+  background: linear-gradient(90deg, rgba(0,0,0,0.85), rgba(10,10,10,0.6));
+  padding: 18px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+.brand { font-size: 20px; font-weight: 700; color: #e50914; text-decoration: none; }
+.header .navlinks a { color: #ddd; margin-left: 16px; text-decoration: none; font-size: 14px; }
+
+.container { max-width: 1200px; margin: 24px auto; padding: 0 16px; }
+
+/* Search bar */
+.search-row { display:flex; gap:12px; align-items:center; margin-bottom:18px; }
+.search-row form { flex:1; display:flex; }
+.search-row input[type="text"]{
+  flex:1; padding:10px 14px; border-radius:6px 0 0 6px; border:0; outline:none;
+  background: rgba(255,255,255,0.06); color: #fff;
+}
+.search-row button{
+  padding:10px 14px; border-radius:0 6px 6px 0; border:0; cursor:pointer;
+  background:#e50914; color:#fff; font-weight:600;
+}
+
+/* Categories navbar */
+.categories {
+  display:flex; gap:10px; overflow:auto; padding:8px 0 16px;
+}
+.cat-item {
+  padding:8px 12px; background: rgba(255,255,255,0.03); border-radius:20px; text-decoration:none;
+  color:#ddd; font-size:13px; white-space:nowrap; border: 1px solid rgba(255,255,255,0.02);
+}
+.category-row img {
+    height: 180px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 
+        transform 0.25s ease,
+        filter 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* SOFT NETFLIX HOVER EFFECT */
+.category-row img:hover {
+    transform: scale(1.07);          /* slight zoom */
+    filter: brightness(1.2);         /* light glow */
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.35); /* soft light */
+    z-index: 2;
+}
+
+
+/* Movies grid */
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap:16px; }
+.card {
+  background:#111; border-radius:6px; padding:8px; overflow:hidden; text-align:center;
+  transition: transform .15s ease, box-shadow .15s ease; border: 1px solid rgba(255,255,255,0.03);
+}
+.card img { width:100%; height:220px; object-fit:cover; border-radius:4px; display:block; }
+.card h4 { margin:10px 0 6px; font-size:15px; color:#fff; }
+.card small { color:#bbb; display:block; margin-bottom:8px; font-size:12px; }
+.card .actions a {
+  display:inline-block; margin:4px 6px; font-size:13px; text-decoration:none;
+  padding:6px 8px; border-radius:4px; background: rgba(255,255,255,0.03); color:#ddd;
+}
+.card .actions a.watch { background:#e50914; color:#fff; }
+
+/* Movie detail layout */
+.detail {
+  display:flex; gap:20px; margin-top:20px; align-items:flex-start;
+}
+.detail .poster { width:320px; flex: 0 0 320px; }
+.detail .info { flex:1; }
+.video-wrap video { width:100%; max-height:520px; background:#000; }
+
+/* Footer / small */
+.footer { margin-top:36px; text-align:center; color:#888; font-size:13px; }
+
+/* Responsive */
+@media (max-width:800px){
+  .detail { flex-direction:column; }
+  .detail .poster { width:100%; flex:auto; }
+  .card img { height:180px; }
+}
+/* ---- HERO SECTION ---- */
+.hero {
+    position: relative;
+    height: 80vh;
+    width: 100%;
+    background: url("images/hero_bg.jpg") no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+}
+
+/* Dark overlay */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(3px);
+}
+
+/* Netflix Logo */
+.top-nav {
+    position: absolute;
+    top: 20px;
+    left: 40px;
+}
+
+.logo {
+    width: 140px;
+}
+
+/* Hero Text */
+.hero-content {
+    position: relative;
+    text-align: center;
+    max-width: 700px;
+    z-index: 2;
+}
+
+.hero-content h1 {
+    font-size: 3.2rem;
+    font-weight: 900;
+    margin-bottom: 15px;
+}
+
+.hero-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+}
+
+/* Join Now Button */
+.hero-btn {
+    padding: 16px 35px;
+    background: red;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.hero-btn:hover {
+    background: #c60000;
+}
+/* Video Background */
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+/* Keep your overlay above video */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(3px);
+    z-index: -1;
+}
+
